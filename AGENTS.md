@@ -114,8 +114,12 @@ docs/YAYIN.md         yayıncı için: nasıl yayına verilir
    Tek istisna YouTube müziğidir (`cekirdek/js/12-youtube.js`, `docs/MUZIK.md`): resmî YouTube oynatıcısı (IFrame
    Player API, youtube-nocookie.com) yalnız yayıncı Müzik bölümüne bir link yapıştırıp "Çal"a bastığında yüklenir.
    Basılmadıkça oyun YouTube'a (ve fontlardan başka hiçbir yere) istek göndermez; testler bunu denetler.
-7. **Sahne 9:16'dır**, çizim 720×1280 sanal ölçekte yapılır. Alt beşte bir (1024 ve sonrası) TikTok'un yorum
-   alanıdır, boş kalır.
+7. **Yayın görünümünde sahne ekranın tamamıdır** (boşluk yok), masa görünümünde 9:16'dır. Sanal ölçü ekranın oranından
+   gelir (`olcuKur`, `30-sahne.js`): dikeyde 720 × (≥1280), yatayda (≥1,15) 720 yüksekliğinde ve oranla geniş. `GW`,
+   `GH`, `YATAY`, `ALAN_UST`, `ALAN_ALT`, `ALAN_SOL`, `ALAN_SAG`, `MERKEZ_X` canlı değişkenlerdir: koda 720, 1280,
+   505 ya da 1006 yazma, bunlardan türet; ölçüye bağlı önbelleği `OLCU_DINLE.push(fn)` ile sıfırla. Dikeyde alt beşte
+   bir (`ALAN_ALT` sonrası) TikTok'un yorum alanıdır, boş kalır; yatayda sol sütun (ad, sıra) ve sağ sütun (gösterge)
+   HUD'dur, oyun ortada durur.
 8. **Tek saat müziğin vuruşudur (`B`).** Hareket ve süreler vuruşla ölçülür. Saat geri gitmez.
 9. **`oyun.html` üretilir.** Kaynağı değiştir, derle, ikisini birlikte işle.
 10. **Testler TikTok'a bağlanmaz.** Köprü testleri kütüphanenin taklidini kullanır.

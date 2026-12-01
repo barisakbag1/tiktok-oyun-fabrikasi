@@ -219,7 +219,8 @@ function oyunCiz() {
     }
   }
 }
-const ETIKET_UST = 560;
+let ETIKET_UST = YATAY ? 180 : 560;
+OLCU_DINLE.push(() => { ETIKET_UST = YATAY ? 180 : 560; });
 // Listenin üstüne: korna yazıları, el değiştiren gelin süsünün ışık izi, drift atanın büyük adı.
 function oyunUst() {
   c.textAlign = 'center';

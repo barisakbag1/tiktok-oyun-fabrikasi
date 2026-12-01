@@ -9,11 +9,14 @@ let UFUK = 440;
 const UFUK_ARKA = 560;
 function ufukDuzelt() { UFUK = clamp(kam.cy - kam.F * Math.tan(kam.egim), 220, 640); }
 // Yol kenarındaki şeyler bu satırın altında kalır: üstü sıralama kutusu ve gösterge (stil.css .sira, .cosku).
-const KENAR_UST = 492;
+let KENAR_UST = 492;
 let arkaKatman = null;
+OLCU_DINLE.push(() => { KENAR_UST = YATAY ? 40 : 492; if (arkaKatman) arkaHazirla(); });
+KENAR_UST = YATAY ? 40 : 492;
 function arkaHazirla() {
-  const t = document.createElement('canvas');
-  t.width = 1100;
+  // Fon ekrandan 400 piksel geniş (çizimde -190'dan başlar); güneş yolun ortasının arkasında, su kulesi sağda.
+  const t = document.createElement('canvas'), AW = GW + 400, gx = Math.round(MERKEZ_X) + 190, kx = Math.round(AW * 0.765);
+  t.width = AW;
   t.height = UFUK_ARKA + 160;
   const a = t.getContext('2d'), r = rastgeleUret(77), H = UFUK_ARKA + 2;
   const gr = a.createLinearGradient(0, 0, 0, H);
@@ -23,25 +26,25 @@ function arkaHazirla() {
   gr.addColorStop(0.9, '#f08a4b');
   gr.addColorStop(1, '#ffc46b');
   a.fillStyle = gr;
-  a.fillRect(0, 0, 1100, H + 160);
+  a.fillRect(0, 0, AW, H + 160);
   // ilk yıldızlar yalnız göğün üst yarısında
   for (let i = 0; i < 60; i++) {
     a.globalAlpha = 0.2 + r() * 0.6;
     a.fillStyle = '#fbefdc';
     a.beginPath();
-    a.arc(r() * 1100, r() * H * 0.4, 0.5 + r() * 1.2, 0, TAU);
+    a.arc(r() * AW, r() * H * 0.4, 0.5 + r() * 1.2, 0, TAU);
     a.fill();
   }
   // batan güneş
   a.globalAlpha = 0.22;
   a.fillStyle = '#ffd166';
   a.beginPath();
-  a.arc(560, H - 40, 130, 0, TAU);
+  a.arc(gx, H - 40, 130, 0, TAU);
   a.fill();
   a.globalAlpha = 1;
   a.fillStyle = '#ffe2a0';
   a.beginPath();
-  a.arc(560, H - 40, 62, 0, TAU);
+  a.arc(gx, H - 40, 62, 0, TAU);
   a.fill();
   // ince bulut şeritleri
   a.fillStyle = 'rgba(255,196,140,.35)';
@@ -54,16 +57,16 @@ function arkaHazirla() {
     a.fillStyle = renk;
     a.beginPath();
     a.moveTo(0, H + 160);
-    for (let x = 0; x <= 1100; x += 10)
+    for (let x = 0; x <= AW; x += 10)
       a.lineTo(x, H - yuk * (0.55 + 0.3 * Math.sin(x * f1 + kay) + 0.15 * Math.sin(x * f2 + kay * 2)));
-    a.lineTo(1100, H + 160);
+    a.lineTo(AW, H + 160);
     a.closePath();
     a.fill();
   };
   tepe('#8a4a7a', 70, 0.0061, 0.017, 0.4);
   tepe('#5e3468', 44, 0.0102, 0.023, 3.3);
   // kasaba: evler, kavaklar, ışığı yanmış pencereler, bir su kulesi
-  for (let x = 10; x < 1090;) {
+  for (let x = 10; x < AW - 10;) {
     if (r() < 0.28) {
       const h = 40 + r() * 30;
       a.fillStyle = '#3a2350';
@@ -89,10 +92,10 @@ function arkaHazirla() {
     x += w + 6 + r() * 24;
   }
   a.fillStyle = '#3a2350';
-  a.fillRect(842, H - 78, 6, 70);
-  a.fillRect(866, H - 78, 6, 70);
+  a.fillRect(kx, H - 78, 6, 70);
+  a.fillRect(kx + 24, H - 78, 6, 70);
   a.beginPath();
-  a.ellipse(857, H - 84, 26, 16, 0, 0, TAU);
+  a.ellipse(kx + 15, H - 84, 26, 16, 0, 0, TAU);
   a.fill();
   arkaKatman = t;
 }
@@ -129,7 +132,7 @@ function yolCiz() {
     c.fillStyle = tarlaBoya;
   }
   c.fillRect(0, UFUK, GW, GH - UFUK);
-  const W = D.yolW, z0 = kam.C[2] + 1.5, z1 = kam.tz + 60;
+  const W = D.yolW, z0 = kam.C[2] - 1.2, z1 = kam.tz + 60; // yakın kenar ekranın altından taşar (uzun ekranda yol alta kadar iner)
   // tarla sürülmüş gibi: yola paralel koyu çizgiler, yol akarken onlar da akar
   c.globalAlpha = 0.18;
   for (const s of [-1, 1])
@@ -143,7 +146,7 @@ function yolCiz() {
   yerDortgen([[-W, z0], [W, z0], [W, z1], [-W, z1]], YOL.asfalt);
   // akan çizgiler: kesik şerit çizgileri ve kırmızı-beyaz bordür. Konvoy kameraya doğru gittiği için yol
   // ekranda yukarı akar.
-  const kay = D.kayma, zBas = kam.C[2] + 1, zSon = kam.tz + 50;
+  const kay = D.kayma, zBas = kam.C[2] - 1.2, zSon = kam.tz + 50;
   const kol = D.kolon, ayrac = [];
   if (kol === 1)
     ayrac.push(-0.5 * ARA_X, 0.5 * ARA_X);

@@ -17,9 +17,20 @@
  */
 const rejiV0 = new THREE.Vector3(), rejiV1 = new THREE.Vector3(), rejiV2 = new THREE.Vector3(), rejiV3 = new THREE.Vector3();
 const YAN_SINIR = 9.8; // alçak kameranın yolun ortasından en çok uzaklığı (dükkân vitrinlerinin önü)
-const SERIT_UST = 505, SERIT_ALT = 1006, MERKEZ_Y = 760;
+// Oyuncu şeridi ve kameranın ana noktası ekran oranına göre değişir (30-sahne.js olcuKur): dikeyde 505–(0,786 × GH),
+// yatayda 56–650 ve yanlarda HUD sütunları (ALAN_SOL–ALAN_SAG). 1280 yüksekliğinde eski değerlerin aynısı: 505, 1006, 760.
+let SERIT_UST = ALAN_UST, SERIT_ALT = ALAN_ALT, MERKEZ_Y = Math.round((ALAN_UST + ALAN_ALT) / 2 + 4.5);
 // Süper araba çekiminde araba, şeridin altındaki büyük kartın (60-cizim.js SUPER_KART_Y) üstünde kalır: kart arabayı örtmez.
-const SUPER_ALT = 872, SUPER_MERKEZ = 692, SUPER_FOV = 56;
+let SUPER_ALT = SERIT_ALT - 134, SUPER_MERKEZ = SERIT_ALT - 314;
+const SUPER_FOV = 56;
+OLCU_DINLE.push(() => {
+  SERIT_UST = ALAN_UST;
+  SERIT_ALT = ALAN_ALT;
+  MERKEZ_Y = Math.round((ALAN_UST + ALAN_ALT) / 2 + 4.5);
+  SUPER_ALT = SERIT_ALT - 134;
+  SUPER_MERKEZ = SERIT_ALT - 314;
+  SUPER_KART_Y = SERIT_ALT - 60;
+});
 const CEKIM_SIRA = ['drone', 'yan', 'on', 'kus', 'tur', 'yakin', 'kenar', 'vinc'];   // 1–8 tuşları
 // Otomatik reji geniş çekimde yaşar (konvoy bir bütün okunur); yakın ve orta çekimler programda yalnız kısa ve seyrek
 // ara kesmedir (en çok beşte bir, art arda hiç). Yakın çekimleri olaylar alır: drift şovu, yeni gelin arabası, öne
@@ -137,7 +148,7 @@ function genisOlc() {
   let yol = 0, top = 0;
   for (let i = 0; i < 12; i++)
     for (let j = 0; j < 16; j++) {
-      const x = 30 + i * 660 / 11, y = SERIT_UST + 5 + j * (SERIT_ALT - SERIT_UST - 10) / 15;
+      const x = ALAN_SOL + 30 + i * (ALAN_SAG - ALAN_SOL - 60) / 11, y = SERIT_UST + 5 + j * (SERIT_ALT - SERIT_UST - 10) / 15;
       _goN.set(x / GW * 2 - 1, 1 - y / GH * 2);
       _goR.setFromCamera(_goN, kam);
       top++;
@@ -198,7 +209,7 @@ function kadrajda(kam, noktalar, pay, alt) {
   const p = pay || 0, a = alt || SERIT_ALT;
   for (const v of noktalar) {
     ekranNokta(kam, v, _en);
-    if (!_en.ok || _en.x < 52 + p || _en.x > GW - 52 - p || _en.y < SERIT_UST + 14 + p || _en.y > a - 16 - p)
+    if (!_en.ok || _en.x < ALAN_SOL + 52 + p || _en.x > ALAN_SAG - 52 - p || _en.y < SERIT_UST + 14 + p || _en.y > a - 16 - p)
       return false;
   }
   return true;
@@ -313,7 +324,7 @@ const CEKIM = {
       p.y = 2.0 + 0.5 * Math.sin(t / c.sure * Math.PI);
       return { p: sigacakKadar(c, p, merkez, L, 46), h: merkez, fov: 46 };
     } },
-  yakin: { taraf: 'yan', yuk: 'orta', gok: true, sure: [8, 8], merkezY: 712,
+  yakin: { taraf: 'yan', yuk: 'orta', gok: true, sure: [8, 8], get merkezY() { return MERKEZ_Y - 48; },
     kur(c) {
       c.k = c.k || yakinSec();
       c.yan = c.k && c.k.gl > 0.3 ? 1 : c.k && c.k.gl < -0.3 ? -1 : -1;
@@ -331,7 +342,7 @@ const CEKIM = {
       yon.y = 0.22;
       yon.normalize();
       const d = yakinlas(c, 'd', sigdir(merkez, yon, arabaKoseleri(k, []), 42, 4, 14, 712), 3) * (1.13 - 0.09 * yumusak(u));
-      return { p: merkez.clone().addScaledVector(yon, d), h: merkez, fov: 42, merkezY: 712 };
+      return { p: merkez.clone().addScaledVector(yon, d), h: merkez, fov: 42, merkezY: MERKEZ_Y - 48 };
     } },
   kenar: { taraf: 'sag', yuk: 'alcak', gok: true, sure: [12, 16],
     kur(c, z) {
@@ -385,7 +396,7 @@ const CEKIM = {
       return { p: t < 9 ? sigacakKadar(c, p, h, L, lerp(48, 40, u)) : p, h, fov: lerp(48, 40, u) };
     } },
   // olay çekimleri
-  sov: { taraf: 'on', yuk: 'orta', gok: true, sure: [24, 24], merkezY: 720,
+  sov: { taraf: 'on', yuk: 'orta', gok: true, sure: [24, 24], get merkezY() { return MERKEZ_Y - 40; },
     kur(c) { c.yon = c.rnd() < 0.5 ? -1 : 1; },
     poz(c, t, z) {
       const dr = D.drift, k = c.k, s = D.yol + k.gs, merkez = arabaKonum(k, 0.7);
@@ -395,13 +406,13 @@ const CEKIM = {
         const yan = k.gl >= 0 ? 1 : -1;
         const p = merkez.clone().addScaledVector(T, 3).addScaledVector(S, yan * 7.5);
         p.y = 4.6;
-        return { p: sigacakKadar(c, p, merkez, k, 46, 720), h: merkez, fov: 46, merkezY: 720 };
+        return { p: sigacakKadar(c, p, merkez, k, 46, MERKEZ_Y - 40), h: merkez, fov: 46, merkezY: MERKEZ_Y - 40 };
       }
       // dönerken: çevresinde dolanır ve yaklaşır
       const u = clamp((B - dr.donus) / DRIFT_V, 0, 1), a = c.yon * (-1.4 + 2.8 * u), R = lerp(10, 6.6, yumusak(u));
       const p = merkez.clone().addScaledVector(T, Math.cos(a) * R).addScaledVector(S, Math.sin(a) * R);
       p.y = lerp(3.0, 2.0, u);
-      return { p: sigacakKadar(c, p, merkez, k, 46, 720), h: merkez, fov: 46, merkezY: 720 };
+      return { p: sigacakKadar(c, p, merkez, k, 46, MERKEZ_Y - 40), h: merkez, fov: 46, merkezY: MERKEZ_Y - 40 };
     },
     bitti(c) { return !D.drift || D.drift.k !== c.k; } },
   // arkadan yüksekten: konvoy önümüzde yukarı doğru akar, gelin arabası en üstte; kamera yavaşça alçalıp yana kayar
@@ -419,7 +430,7 @@ const CEKIM = {
   // birlikte giden ve yavaşça yaklaşan kamera; araba bütünüyle büyük kartın üstünde (SUPER_ALT). Aynı hediyenin drifti başlarsa çekim
   // driftin sonuna dek sürer: araba öne fırlarken izlenir, dönmeye başlayınca kamera üç vuruşta şov çekiminin
   // dolanmasına akar (ayrı bir şov çekimi açılmaz: an tek parça kalır).
-  super: { taraf: 'yan', yuk: 'orta', gok: true, sure: [12, 12], merkezY: SUPER_MERKEZ,
+  super: { taraf: 'yan', yuk: 'orta', gok: true, sure: [12, 12], get merkezY() { return SUPER_MERKEZ; },
     // c.yon: drift dönerken kameranın dolanma yönü (şov çekimindeki gibi rastgele)
     kur(c) { c.k = c.k || D.lider; c.yan = c.k && c.k.gl > 0.3 ? 1 : -1; c.taraf = c.yan > 0 ? 'sol' : 'sag'; c.yon = c.rnd() < 0.5 ? -1 : 1; c.alt = SUPER_ALT; },
     poz(c, t, z) {
@@ -464,11 +475,11 @@ const CEKIM = {
     },
     // drift başladıysa drift bitince biter; başlamadıysa süresi (12 vuruş) dolunca
     bitti(c) { return c.sovB0 !== undefined && !(D.drift && D.drift.k === c.k); } },
-  sollama: { taraf: 'on', yuk: 'alcak', gok: true, sure: [12, 16], merkezY: 720,
+  sollama: { taraf: 'on', yuk: 'alcak', gok: true, sure: [12, 16], get merkezY() { return MERKEZ_Y - 40; },
     kur(c) { c.yan = c.k && c.k.gl > 0 ? 1 : -1; },
     poz(c, t, z) { return CEKIM.lider.poz(c, t, z); },
     bitti(c, z, t) { return !D.oy.has(c.k.id) || c.k.cikiyor || (t > 6 && Math.abs(c.k.hedefS - c.k.gs) < 1); } },
-  lider: { taraf: 'on', yuk: 'alcak', gok: true, sure: [16, 16], merkezY: 720,
+  lider: { taraf: 'on', yuk: 'alcak', gok: true, sure: [16, 16], get merkezY() { return MERKEZ_Y - 40; },
     kur(c) { c.yan = c.k && c.k.gl > 0 ? 1 : -1; },
     poz(c, t, z) {
       // yeni gelin arabası öne geçer: önden dörtte üç, onunla birlikte giden kamera; araba kadraja sığacak kadar uzakta
@@ -476,8 +487,8 @@ const CEKIM = {
       const yon = ileriYon(s).multiplyScalar(0.8).addScaledVector(solYon(s), c.yan * 0.55);
       yon.y = 0.5;
       yon.normalize();
-      const d = yakinlas(c, 'd', sigdir(merkez, yon, arabaKoseleri(k, []), 46, 6, 22, 720), 3);
-      return { p: merkez.clone().addScaledVector(yon, d), h: merkez, fov: 46, merkezY: 720 };
+      const d = yakinlas(c, 'd', sigdir(merkez, yon, arabaKoseleri(k, []), 46, 6, 22, MERKEZ_Y - 40), 3);
+      return { p: merkez.clone().addScaledVector(yon, d), h: merkez, fov: 46, merkezY: MERKEZ_Y - 40 };
     },
     bitti(c, z, t) { return !D.oy.has(c.k.id) || c.k !== D.lider || (t > 8 && c.k.yer > 0.9 && Math.abs(c.k.gs) < 1); } }
 };

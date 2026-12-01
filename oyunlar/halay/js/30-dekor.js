@@ -3,12 +3,15 @@
  */
 // Kamera yüksekten baktığı için gerçek ufuk görüntünün dışında kalır. Gökyüzü ve köy, sahnenin üstünde
 // sabit bir fon perdesi gibi durur; UFUK o perdenin bittiği satırdır.
-const UFUK = 432;
-let arkaKatman = null;
+// Ekran oranına göre değişir (olcuKur): dikeyde 432, yatayda 330. Fon ekrandan 400 piksel geniş çizilir.
+let UFUK = 432;
+let arkaKatman = null, zeminBoya = null;
+OLCU_DINLE.push(() => { UFUK = YATAY ? 330 : 432; zeminBoya = null; if (arkaKatman) arkaHazirla(); });
+UFUK = YATAY ? 330 : 432;
 function arkaHazirla() {
-  const t = document.createElement('canvas');
-  t.width = 1100;
-  t.height = 600;
+  const t = document.createElement('canvas'), AW = GW + 400, ay = Math.round(GW * (YATAY ? 0.6 : 0.8)) + 190;
+  t.width = AW;
+  t.height = Math.max(600, UFUK + 170);
   const a = t.getContext('2d'), r = rastgeleUret(41), H = UFUK + 2;
   const gr = a.createLinearGradient(0, 0, 0, H);
   gr.addColorStop(0, '#0a0d2a');
@@ -16,36 +19,36 @@ function arkaHazirla() {
   gr.addColorStop(0.9, '#3a3a86');
   gr.addColorStop(1, '#6b4f8f');
   a.fillStyle = gr;
-  a.fillRect(0, 0, 1100, H + 160);
+  a.fillRect(0, 0, AW, H + 160);
   for (let i = 0; i < 120; i++) {
     a.globalAlpha = 0.3 + r() * 0.7;
     a.fillStyle = '#f6ecd9';
     a.beginPath();
-    a.arc(r() * 1100, r() * H * 0.85, 0.6 + r() * 1.4, 0, TAU);
+    a.arc(r() * AW, r() * H * 0.85, 0.6 + r() * 1.4, 0, TAU);
     a.fill();
   }
   a.globalAlpha = 0.12;
   a.fillStyle = '#ffd166';
   a.beginPath();
-  a.arc(800, 92, 70, 0, TAU);
+  a.arc(ay, 92, 70, 0, TAU);
   a.fill();
   a.globalAlpha = 1;
   a.fillStyle = '#f6ecd9';
   a.beginPath();
-  a.arc(800, 92, 34, 0, TAU);
+  a.arc(ay, 92, 34, 0, TAU);
   a.fill();
   a.fillStyle = 'rgba(169,176,220,.35)';
-  for (const [x, y, q] of [[790, 84, 8], [812, 100, 6], [798, 106, 4]]) {
+  for (const [x, y, q] of [[ay - 10, 84, 8], [ay + 12, 100, 6], [ay - 2, 106, 4]]) {
     a.beginPath();
     a.arc(x, y, q, 0, TAU);
     a.fill();
   }
-  const tepe = (renk, yuk, f1, f2, kay) => { a.fillStyle = renk; a.beginPath(); a.moveTo(0, H + 160); for (let x = 0; x <= 1100; x += 10)
-    a.lineTo(x, H - yuk * (0.55 + 0.3 * Math.sin(x * f1 + kay) + 0.15 * Math.sin(x * f2 + kay * 2))); a.lineTo(1100, H + 160); a.closePath(); a.fill(); };
+  const tepe = (renk, yuk, f1, f2, kay) => { a.fillStyle = renk; a.beginPath(); a.moveTo(0, H + 160); for (let x = 0; x <= AW; x += 10)
+    a.lineTo(x, H - yuk * (0.55 + 0.3 * Math.sin(x * f1 + kay) + 0.15 * Math.sin(x * f2 + kay * 2))); a.lineTo(AW, H + 160); a.closePath(); a.fill(); };
   tepe('#232a6b', 74, 0.0071, 0.019, 1.2);
   tepe('#181e52', 44, 0.011, 0.027, 4.1);
   // köy: evler, kavaklar, ışıklı pencereler
-  for (let x = 20; x < 1090;) {
+  for (let x = 20; x < AW - 10;) {
     const kavak = r() < 0.3;
     if (kavak) {
       const h = 46 + r() * 30;
@@ -74,7 +77,6 @@ function arkaHazirla() {
   arkaKatman = t;
 }
 const KILIM = ['#e23d2f', '#22b8a7', '#f2b632'];
-let zeminBoya = null;
 function zeminCiz() {
   c.drawImage(arkaKatman, -190 - kam.yaw * 520, 0);
   if (!zeminBoya) {

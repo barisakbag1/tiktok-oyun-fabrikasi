@@ -127,21 +127,42 @@ function baglan(y) {
 }
 
 /* ------------------------------------------------ HTTP */
-// Telefonda yayın için eklenen küçük parçalar: tam ekran düğmesi ve ekran kararmasın diye Wake Lock.
-const MOBIL_EK = '<style>#tof-tam{position:fixed;right:10px;bottom:10px;z-index:2000;padding:8px 12px;border-radius:99px;border:0;' +
-  'background:rgba(0,0,0,.55);color:#fff;font:600 13px system-ui,sans-serif}html,body{overscroll-behavior:none}</style>' +
-  '<script>addEventListener("DOMContentLoaded",function(){var b=document.createElement("button");b.id="tof-tam";b.type="button";b.textContent="\\u26F6 Tam ekran";' +
-  'b.onclick=function(){var d=document.documentElement;(d.requestFullscreen||d.webkitRequestFullscreen||function(){}).call(d);};document.body.appendChild(b);' +
-  'document.addEventListener("fullscreenchange",function(){b.style.display=document.fullscreenElement?"none":"";});' +
-  'var kl=null;function kilit(){try{navigator.wakeLock&&navigator.wakeLock.request("screen").then(function(l){kl=l;}).catch(function(){});}catch(e){}}' +
-  'kilit();document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")kilit();});});</script>';
+// Telefonda yayın için sayfaya eklenen parçalar (tam ekran düğmesi, yön ve Wake Lock oyunun kendi içinde: cekirdek/js/65-tamekran.js):
+// manifest (ana ekrana eklenince adres çubuğu olmadan, tam ekran açılır), tema rengi ve service worker kaydı.
+const TEMA = '#080a1c';
+function basEk(id, sorgu) {
+  return '<link rel="manifest" href="/oyun/' + id + '/manifest.webmanifest' + sorgu + '">' +
+    '<meta name="theme-color" content="' + TEMA + '"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">' +
+    '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="/ikon-192.png">' +
+    '<script>if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){});});</script>';
+}
+// Service worker: Chrome'un "uygulama olarak ekle" ölçütü için boş bir fetch işleyicisi; ağı olduğu gibi kullanır, hiçbir şey saklamaz.
+const SW_JS = 'self.addEventListener("install",function(){self.skipWaiting();});self.addEventListener("activate",function(e){e.waitUntil(self.clients.claim());});' +
+  'self.addEventListener("fetch",function(){});\n';
+const GENEL_KL = path.join(__dirname, 'genel');
+const IKONLAR = { '/ikon-192.png': 'ikon-192.png', '/ikon-512.png': 'ikon-512.png', '/ikon-maskable-512.png': 'ikon-maskable-512.png' };
+// /oyun/<ad>/manifest.webmanifest?u=<kullanici>|deneme=1[&yon=yatay|dikey]: başlangıç adresi kullanıcı adını taşır, yoksa uygulama açılmaz.
+function manifest(o, q) {
+  const tam = q.get('yon') === 'yatay' ? 'landscape' : q.get('yon') === 'dikey' ? 'portrait' : 'any';
+  const sorgu = q.has('deneme') ? '?deneme=1' : '?u=' + encodeURIComponent(adiTemizle(q.get('u') || VARSAYILAN));
+  const yon = q.get('yon') === 'yatay' || q.get('yon') === 'dikey' ? '&yon=' + q.get('yon') : '';
+  const bas = '/oyun/' + o.id + '/' + sorgu + yon;
+  return {
+    name: o.ad + ' — TikTok oyunları', short_name: o.ad, description: o.aciklama || o.ad, lang: 'tr',
+    id: bas, start_url: bas + '#yayin', scope: '/oyun/' + o.id + '/',
+    display: 'fullscreen', display_override: ['fullscreen', 'standalone'], orientation: tam,
+    background_color: TEMA, theme_color: TEMA,
+    icons: [{ src: '/ikon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/ikon-512.png', sizes: '512x512', type: 'image/png' },
+      { src: '/ikon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }]
+  };
+}
 const KAYNAK_NOTU = 'TikTok Oyun Fabrikası, Furkan Cavlak — github.com/furkancavlak/tiktok-oyun-fabrikasi';
 
 function anaSayfa(res, q) {
   const u = adiTemizle(q.get('u') || VARSAYILAN);
   const kartlar = OYUNLAR.map(o => '<li><b>' + esc(o.ad) + '</b><p>' + esc(o.aciklama) + '</p>' +
     '<a class="canli" data-oyun="' + esc(o.id) + '" href="/oyun/' + esc(o.id) + '/?u=' + encodeURIComponent(u) + '#yayin">Yayında aç</a>' +
-    '<a class="dene" href="/oyun/' + esc(o.id) + '/?deneme=1">Dene</a></li>').join('');
+    '<a class="dene" href="/oyun/' + esc(o.id) + '/?deneme=1#yayin">Dene</a></li>').join('');
   const html = '<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">' +
     '<title>TikTok Oyunları</title><style>body{margin:0;font:15px/1.45 system-ui,sans-serif;background:#12142b;color:#eef;padding:16px}h1{font-size:22px;margin:4px 0 12px}' +
     'label{display:block;margin-bottom:14px}input{width:100%;box-sizing:border-box;padding:11px;border-radius:10px;border:1px solid #445;background:#1c1f3d;color:#fff;font-size:16px}' +
@@ -150,6 +171,7 @@ function anaSayfa(res, q) {
     'footer{margin-top:18px;font-size:12px;color:#99a}footer a{padding:0;margin:0;color:#ccd;font-weight:400}</style></head><body>' +
     '<h1>Canlı yayın oyunları</h1><label>TikTok kullanıcı adın<input id="u" value="' + esc(u) + '" placeholder="kullanici_adin" autocapitalize="off" autocomplete="off"></label>' +
     '<ul>' + kartlar + '</ul>' +
+    '<p style="margin:16px 2px 0;color:#bbc;font-size:13.5px">Yayın ipucu: TikTok\'ta Mobil oyun yayınını açmadan önce yönü seç. Dikey seçersen telefonu dik tut, yatay seçersen yan çevir. Oyun ekranın tamamını doldurur. Sayfada bir kez dokunup Tam ekran\'a geç. Adres çubuğu hiç çıkmasın istersen Chrome menüsünden <b>Ana ekrana ekle</b> ile ekle ve oradan aç.</p>' +
     '<footer>Oyunlar: <a href="https://github.com/furkancavlak/tiktok-oyun-fabrikasi">TikTok Oyun Fabrikası, Furkan Cavlak</a>. TikTok ile bağlantılı değildir.</footer>' +
     '<script>var i=document.getElementById("u");function g(){var v=i.value.trim().replace(/^@+/,"");document.querySelectorAll("a.canli").forEach(function(a){a.href="/oyun/"+a.dataset.oyun+"/?u="+encodeURIComponent(v)+"#yayin";});}i.oninput=g;g();</script>' +
     '</body></html>';
@@ -166,6 +188,19 @@ const sunucu = http.createServer((req, res) => {
     return;
   }
   if (yol === '/' || yol === '/index.html') { anaSayfa(res, url.searchParams); return; }
+  if (yol === '/sw.js') { res.writeHead(200, { 'content-type': 'text/javascript; charset=utf-8', 'cache-control': 'no-cache', 'service-worker-allowed': '/' }); res.end(SW_JS); return; }
+  if (IKONLAR[yol]) {
+    try { const b = fs.readFileSync(path.join(GENEL_KL, IKONLAR[yol])); res.writeHead(200, { 'content-type': 'image/png', 'cache-control': 'public, max-age=86400' }); res.end(b); }
+    catch (e) { res.writeHead(404); res.end(); }
+    return;
+  }
+  const mm = /^\/oyun\/([\w-]+)\/manifest\.webmanifest$/.exec(yol), mo = mm && OYUNLAR.find(x => x.id === mm[1]);
+  if (mo) {
+    if (!url.searchParams.has('deneme') && !KULLANICI_DESEN.test(adiTemizle(url.searchParams.get('u') || VARSAYILAN))) { res.writeHead(400, { 'content-type': 'text/plain; charset=utf-8' }); res.end('?u=kullanici_adin gerekli'); return; }
+    res.writeHead(200, { 'content-type': 'application/manifest+json; charset=utf-8', 'cache-control': 'no-cache' });
+    res.end(JSON.stringify(manifest(mo, url.searchParams)));
+    return;
+  }
   const m = /^\/oyun\/([\w-]+)(\/)?(index\.html)?$/.exec(yol);
   const o = m && OYUNLAR.find(x => x.id === m[1]);
   if (!o) { res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' }); res.end('Bulunamadı'); return; }
@@ -178,7 +213,9 @@ const sunucu = http.createServer((req, res) => {
     'document.documentElement.setAttribute("data-kip","canli");</script>';
   else { res.writeHead(400, { 'content-type': 'text/plain; charset=utf-8' }); res.end('Adrese TikTok kullanıcı adını ekle: /oyun/' + o.id + '/?u=kullanici_adin  (denemek için ?deneme=1)'); return; }
   res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' });
-  res.end(oyunHtml(o.id).replace('<body>', '<body>\n<!-- ' + KAYNAK_NOTU + ' -->\n' + ek + '\n' + MOBIL_EK));
+  // manifest adresi sayfanın kendi sorgusunu taşır (?u=… ya da ?deneme=1, isteğe bağlı &yon=yatay|dikey)
+  const sorgu = deneme ? '?deneme=1' : '?u=' + encodeURIComponent(ad), yonSorgu = /^(yatay|dikey)$/.test(url.searchParams.get('yon') || '') ? '&yon=' + url.searchParams.get('yon') : '';
+  res.end(oyunHtml(o.id).replace('</head>', basEk(o.id, sorgu + yonSorgu) + '</head>').replace('<body>', '<body>\n<!-- ' + KAYNAK_NOTU + ' -->\n' + ek));
 });
 
 const wss = new WebSocketServer({ noServer: true, maxPayload: 4096 });

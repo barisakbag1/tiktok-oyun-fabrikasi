@@ -88,8 +88,9 @@ ortak yankı; düzey sıkıştırıcıdan sonra ayarlanır. Takımlar, nota yaz�
 
 ## Sahne (`30-sahne.js`, `31-insan.js`)
 
-Çizim 720×1280 sanal ölçekte yapılır (`GW`, `GH`); tuvalin gerçek boyutunu `boyutla` belirler, `kare` başında
-ölçek `setTransform` ile uyarlanır. Eksenler: x sağ, y yukarı, z kameradan uzağa.
+Çizim sanal ölçekte yapılır (`GW`, `GH`). Yayın görünümünde ekranın oranından türer (`olcuKur`): dikeyde en 720, boy ≥ 1280; yatayda
+boy 720, en oranla (1920×1080'de 1280, 844×390'da 1558). Masa görünümünde hep 720×1280. Tuvalin gerçek boyutunu `boyutla`
+belirler (kısa kenar en çok 1080, uzun kenar en çok 1920 piksel), `kare` başında ölçek `setTransform` ile uyarlanır. Eksenler: x sağ, y yukarı, z kameradan uzağa.
 
 **Kamera.** Yüksekten bakan, dar açılı bir bakıştır: eğim 0,62 rad, `F` = 1400. `kamKur` konum ve eksenleri
 hesaplar. `pr([x, y, z])` noktayı `{ x, y, s, d, ok }` olarak ekrana düşürür (`s`: metre başına piksel, `d`:
@@ -149,7 +150,8 @@ adını yazıp durur. Sayfa iskeleti `cekirdek/sayfa.html`, stili `cekirdek/stil
 ## Yayın görünümü, panel, sahte izleyici (`60-panel.js`, `40-sahte-izleyici.js`)
 
 - **Yayın görünümü:** adrese `#yayin` eklenir ya da panelden "Yalnızca sahneyi göster" seçilir. Panel gizlenir,
-  sahne pencereyi 9:16 doldurur, tuval en çok 1080×1920 olur. Esc ya da sahne köşesindeki düğme paneli geri
+  sahne pencerenin TAMAMINI doldurur (boşluk ve 9:16 kutu yok; yatay ekranda yatay yerleşim), tuval en çok 1080×1920 (ya da 1920×1080) olur.
+  Telefonda `65-tamekran.js` Tam ekran ve Yatay/Dikey düğmelerini koyar (yalnız dokunmatik ekranda, yalnız tam ekran dışında). Esc ya da sahne köşesindeki düğme paneli geri
   getirir. `#yayin` ya da köprüyle açılınca ses, tarayıcı izin verirse beklemeden açılmayı dener.
 - **Yayın masası (panel):** iskeleti her oyunda aynıdır; oyuna özgü yazılar `OYUN`dan gelir (docs/KANCALAR.md,
   "Yayın masası"). Yukarıdan aşağı:

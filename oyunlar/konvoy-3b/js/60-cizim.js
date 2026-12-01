@@ -30,7 +30,7 @@ function webglYok() {
   WEBGL_YOK.forEach((satir, i) => {
     c.font = (i < 2 ? '30px "Paytone One", ' : '500 25px ') + 'Rubik, system-ui, sans-serif';
     c.fillStyle = i < 2 ? RENK.vurgu : RENK.acik;
-    c.fillText(satir, GW / 2, 590 + i * 36);
+    c.fillText(satir, GW / 2, GH * 0.46 + i * 36);
   });
   c.textBaseline = 'alphabetic';
   if (!KALITE.uyari)
@@ -408,7 +408,7 @@ function kartKonusu() {
 }
 // Süper araba kartının yeri: adın hapı şeridin biraz yukarısında, altında ikinci satıra yer kalsın (alt beşte bir, 1024
 // sonrası, boş kalır). Süper araba çekimi arabayı bu kartın üstüne sığdırır (50-reji.js SUPER_ALT).
-const SUPER_KART_Y = SERIT_ALT - 60;
+let SUPER_KART_Y = SERIT_ALT - 60;
 // Kornada arabanın yanında beliren "DÜT!" ve büyük ad kartları.
 // Ad ile araba arasında bağ: çekirdek adı çakışmasın diye yukarı aşağı kaydırabilir; kayan ad (ya da bir başka arabanın
 // tavanına kendi arabasınınkinden yakın duran ad) kendi arabasının tavanına ince bir çizgiyle bağlanır. Böylece hiçbir

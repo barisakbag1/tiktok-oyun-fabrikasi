@@ -842,7 +842,8 @@ const SOKAK_HAZIR = typeof SOKAK_MODELLERI !== 'undefined';
 const SOKAK_KAP = 200;
 const SOKAK_KADEME = [1, 0.65, 0.35, 0, 0];
 // oyuncu şeridi (AGENTS.md: oyuncular 505–1006 satırlarında yaşar)
-const SOKAK_SERIT = [505, 1006];
+const SOKAK_SERIT = [ALAN_UST, ALAN_ALT];
+OLCU_DINLE.push(() => { SOKAK_SERIT[0] = ALAN_UST; SOKAK_SERIT[1] = ALAN_ALT; });
 const SOKAK_POZ = ['ayakta', 'cosku', 'alkisA', 'alkisB', 'salla'];
 const SOKAK = { kur: false, esya: {}, ins: [], havuz: 0, cizilen: 0, gizlenen: 0, sakin: 0, kadraj: 0, ms: 0, ucgen: { insan: [], esya: {} } };
 function sokakDizi(s, Tur) {

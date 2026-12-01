@@ -128,7 +128,7 @@ Köprü şifre istemez; yayını yalnızca okur.
 | Hediye gönderir | Hediyenin jeton değerine göre kademeli bir etki başlar. Her oyun kademeleri kendi tanımlar |
 | En çok hediye atar | Lider tablosunun başına geçer ve oyunun özel rolünü alır (halayda halay başı) |
 
-Sahne 720x1280 sanal ölçekte çizilir, TikTok'un dikey yayınına göre. Alt kısım yorum alanına bırakılır. Olay biçimleri `docs/OLAYLAR.md` dosyasında.
+Yayın görünümünde sahne ekranın tamamını doldurur: dik telefonda dikey, yan telefonda geniş (yatay) yerleşim. Dikeyde alt kısım yorum alanına bırakılır. Olay biçimleri `docs/OLAYLAR.md` dosyasında.
 
 ## Sınırlar
 

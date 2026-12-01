@@ -236,7 +236,7 @@ vurgu)`, `pankart(satir1, satir2)`, `gunluk(tur, ad, metin, hediye, id)` (son ik
 vurgulu yazar (`true`; çekirdeğin hediye satırı `{ jeton, ad, adet, kademe }` verir), `id` verilirse satırdaki ada
 basınca yayıncının "Adını gizle" / "Sahneden çıkar" işlemleri açılır; "Yayın masası"), `konfeti(adet, guc)`, `kalpAt(adet)`.
 
-**Sahne:** `c` (2B çizim bağlamı, 720×1280 sanal ölçekte), `GW`, `GH`, `ALAN_UST`, `ALAN_ALT`, `kam`,
+**Sahne:** `c` (2B çizim bağlamı, sanal ölçekte: dikeyde 720 × 1280 ya da daha uzun, yatayda 720 yüksekliğinde ve geniş), `GW`, `GH` (ekran oranına göre değişir), `YATAY`, `ALAN_UST`, `ALAN_ALT`, `ALAN_SOL`, `ALAN_SAG`, `MERKEZ_X`, `OLCU_DINLE` (ölçü değişince çağrılacak işlevler), `kam`,
 `pr([x, y, z])` → `{ x, y, s, d, ok }`, `kap(pa, ra, pb, rb, renk, derinlik)` (iki ucu farklı yarıçaplı kapsül),
 `top(p, r, renk, derinlik, cizgi)` (`cizgi`: isteğe bağlı çizgi kalınlığı), `ozel(derinlik, fn)`, `kapYol(...)`,
 `golge(x, z, rx, rz)`, `ik(...)`, `renkSaydam('#rrggbb', a)`, `MUREKKEP`. Derinlikte büyük sayı uzak demektir;

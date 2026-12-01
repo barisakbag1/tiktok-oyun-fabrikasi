@@ -58,21 +58,40 @@ muzik.dinle(sesYaz);
 const MASA_EN_AZ = 560;
 function boyutla() {
   const yayin = document.body.classList.contains('yayin'), dar = innerWidth <= 900, kok = document.documentElement, s = $('sahne');
-  const cs = getComputedStyle(kok), yukH = kok.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
-  let w;
-  if (yayin)
-    w = Math.min(innerWidth, yukH * 9 / 16);
-  else if (dar)
-    w = Math.min(innerWidth - 32, yukH * 0.58 * 9 / 16);
-  else
-    w = Math.min((yukH - 32) * 9 / 16, innerWidth - 32 - 20 - MASA_EN_AZ);
-  w = Math.max(200, Math.floor(w));
+  let w, h;
+  if (yayin) {
+    // Yayın görünümü: sahne ekranın tamamı, boşluksuz. Sanal ölçü (GW × GH) ekranın oranından gelir (olcuKur).
+    w = Math.max(200, innerWidth);
+    h = Math.max(200, innerHeight);
+    olcuKur(w, h);
+  }
+  else {
+    // Masa görünümü: sahne 9:16 kalır, yanında panel durur.
+    const cs = getComputedStyle(kok), yukH = kok.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    if (dar)
+      w = Math.min(innerWidth - 32, yukH * 0.58 * 9 / 16);
+    else
+      w = Math.min((yukH - 32) * 9 / 16, innerWidth - 32 - 20 - MASA_EN_AZ);
+    w = Math.max(200, Math.floor(w));
+    h = Math.round(w * 16 / 9);
+    olcuKur(9, 16);
+  }
   s.style.width = w + 'px';
-  s.style.height = Math.round(w * 16 / 9) + 'px';
-  const pw = Math.min(yayin ? 1080 : 900, Math.round(w * Math.min(2, devicePixelRatio || 1)));
-  if (tuval.width !== pw) {
+  s.style.height = h + 'px';
+  // HUD yazıları sanal piksel (--p) üzerinden ölçeklenir; --u eski cqw (sanal 720'in %1'i), --v eski cqh (sanal 1280'in %1'i)
+  const k = w / GW;
+  s.style.setProperty('--p', k + 'px');
+  s.style.setProperty('--u', k * 7.2 + 'px');
+  s.style.setProperty('--v', k * 12.8 + 'px');
+  s.classList.toggle('yatay', YATAY);
+  document.body.classList.toggle('yatay', YATAY);
+  // Tuval: kısa kenar en çok 1080 (masada 900), uzun kenar en çok 1920 (masada 1600) piksel; ekranın gerçek pikseli aşılmaz.
+  const dpr = Math.min(2, devicePixelRatio || 1), kisa = yayin ? 1080 : 900, uzun = yayin ? 1920 : 1600;
+  const oran = Math.min(1, kisa / Math.min(w * dpr, h * dpr), uzun / Math.max(w * dpr, h * dpr));
+  const pw = Math.max(2, Math.round(w * dpr * oran)), ph = Math.max(2, Math.round(h * dpr * oran));
+  if (tuval.width !== pw || tuval.height !== ph) {
     tuval.width = pw;
-    tuval.height = Math.round(pw * 16 / 9);
+    tuval.height = ph;
   }
 }
 function yayinModu(v) {
@@ -734,7 +753,8 @@ function baslat(kayit) {
         x.classList.toggle('secili', x.id === 'hava-' + h.id);
     }
   }
-  document.body.classList.toggle('yayin', location.hash === '#yayin');
+  // Ana ekrandan uygulama olarak (fullscreen / standalone) açıldıysa doğrudan yayın görünümü: masa telefonda işe yaramaz.
+  document.body.classList.toggle('yayin', location.hash === '#yayin' || tamEkranUygulamasi());
   boyutla();
   kamKur();
   if (KOPRU) {

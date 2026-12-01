@@ -31,56 +31,56 @@ button{cursor:pointer}
 
 .duzen{height:100%;display:flex;gap:20px;justify-content:center;align-items:stretch;
   padding-block:16px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.sahne{position:relative;flex:none;width:320px;height:569px;border-radius:18px;overflow:hidden;
+.sahne{--p:.444px;--u:3.2px;--v:5.69px;position:relative;flex:none;width:320px;height:569px;border-radius:18px;overflow:hidden;
   background:var(--murekkep);container-type:size;align-self:center;box-shadow:0 0 0 1px var(--cizgi)}
 .sahne canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 
 /* ---- sahne üstü yazılar (yayında görünür) ---- */
-.hud{position:absolute;inset:0;pointer-events:none;font-size:3.1cqw}
-.hud-ust{position:absolute;top:8.2cqh;left:0;right:0;text-align:center}
-.logo{font-family:var(--baslik);font-size:9.4cqw;line-height:1;letter-spacing:.01em;color:var(--acik);
-  text-shadow:0 .5cqw 0 var(--sicak),0 1.2cqw 2.4cqw rgba(0,0,0,.55)}
+.hud{position:absolute;inset:0;pointer-events:none;font-size:calc(3.1*var(--u))}
+.hud-ust{position:absolute;top:calc(8.2*var(--v));left:0;right:0;text-align:center}
+.logo{font-family:var(--baslik);font-size:calc(9.4*var(--u));line-height:1;letter-spacing:.01em;color:var(--acik);
+  text-shadow:0 calc(.5*var(--u)) 0 var(--sicak),0 calc(1.2*var(--u)) calc(2.4*var(--u)) rgba(0,0,0,.55)}
 .logo b{color:var(--vurgu);font-weight:400}
-.nasil{display:flex;justify-content:center;gap:1.2cqw;margin-top:2cqw;flex-wrap:wrap;padding:0 2cqw}
-.nasil span{display:inline-flex;align-items:center;gap:1.1cqw;background:rgba(8,10,28,.62);
-  border:1px solid rgba(246,236,217,.18);border-radius:99px;padding:.8cqw 1.8cqw;font-weight:500;font-size:2.6cqw;white-space:nowrap}
-.nasil svg{width:3cqw;height:3cqw;flex:none}
-.sira{position:absolute;top:19.6cqh;left:3cqw;width:40cqw;font-size:2.8cqw}
-.sira h2,.cosku h2{margin:0 0 .8cqw;font-family:var(--baslik);font-weight:400;font-size:3.4cqw;letter-spacing:.03em;
-  color:var(--vurgu);text-shadow:0 .3cqw .8cqw rgba(0,0,0,.7)}
-.sira ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.5cqw}
-.sira li{display:flex;align-items:center;gap:1.4cqw;background:rgba(8,10,28,.6);border-radius:1.4cqw;padding:.45cqw 1.4cqw;min-width:0}
-.sira li .no{flex:none;width:3.5cqw;height:3.5cqw;border-radius:50%;background:var(--zemin-3);display:grid;place-items:center;
-  font-weight:700;font-size:2.2cqw}
+.nasil{display:flex;justify-content:center;gap:calc(1.2*var(--u));margin-top:calc(2*var(--u));flex-wrap:wrap;padding:0 calc(2*var(--u))}
+.nasil span{display:inline-flex;align-items:center;gap:calc(1.1*var(--u));background:rgba(8,10,28,.62);
+  border:1px solid rgba(246,236,217,.18);border-radius:99px;padding:calc(.8*var(--u)) calc(1.8*var(--u));font-weight:500;font-size:calc(2.6*var(--u));white-space:nowrap}
+.nasil svg{width:calc(3*var(--u));height:calc(3*var(--u));flex:none}
+.sira{position:absolute;top:calc(19.6*var(--v));left:calc(3*var(--u));width:calc(40*var(--u));font-size:calc(2.8*var(--u))}
+.sira h2,.cosku h2{margin:0 0 calc(.8*var(--u));font-family:var(--baslik);font-weight:400;font-size:calc(3.4*var(--u));letter-spacing:.03em;
+  color:var(--vurgu);text-shadow:0 calc(.3*var(--u)) calc(.8*var(--u)) rgba(0,0,0,.7)}
+.sira ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:calc(.5*var(--u))}
+.sira li{display:flex;align-items:center;gap:calc(1.4*var(--u));background:rgba(8,10,28,.6);border-radius:calc(1.4*var(--u));padding:calc(.45*var(--u)) calc(1.4*var(--u));min-width:0}
+.sira li .no{flex:none;width:calc(3.5*var(--u));height:calc(3.5*var(--u));border-radius:50%;background:var(--zemin-3);display:grid;place-items:center;
+  font-weight:700;font-size:calc(2.2*var(--u))}
 .sira li .ad{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
 .sira li .jt{flex:none;font-weight:700;font-variant-numeric:tabular-nums;color:var(--vurgu)}
 .sira li.bas{background:var(--sicak)}
 .sira li.bas .no{background:var(--vurgu);color:var(--murekkep)}
 .sira li.bas .jt{color:var(--acik)}
-.sira .bos{color:var(--soluk);background:rgba(8,10,28,.6);border-radius:1.6cqw;padding:1cqw 1.6cqw}
-.cosku{position:absolute;top:19.6cqh;right:3cqw;width:34cqw;text-align:right}
-.cosku .cubuk{height:3.4cqw;border-radius:99px;background:rgba(8,10,28,.65);border:1px solid rgba(246,236,217,.2);overflow:hidden}
+.sira .bos{color:var(--soluk);background:rgba(8,10,28,.6);border-radius:calc(1.6*var(--u));padding:calc(1*var(--u)) calc(1.6*var(--u))}
+.cosku{position:absolute;top:calc(19.6*var(--v));right:calc(3*var(--u));width:calc(34*var(--u));text-align:right}
+.cosku .cubuk{height:calc(3.4*var(--u));border-radius:99px;background:rgba(8,10,28,.65);border:1px solid rgba(246,236,217,.2);overflow:hidden}
 .cosku .dolu{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--serin),var(--vurgu) 60%,var(--sicak))}
-.cosku .bilgi{margin-top:.8cqw;white-space:pre-line;line-height:1.3;font-size:2.7cqw;color:var(--acik);font-variant-numeric:tabular-nums;text-shadow:0 .2cqw .6cqw rgba(0,0,0,.8)}
-.bildirim{position:absolute;top:27.5cqh;right:3cqw;width:50cqw;display:flex;flex-direction:column;align-items:flex-end;gap:1cqw}
-.bildirim div{background:var(--acik);color:var(--murekkep);border-radius:2cqw 2cqw .4cqw 2cqw;padding:1.1cqw 2.2cqw;
-  font-weight:500;font-size:3cqw;max-width:100%;overflow-wrap:anywhere;animation:gir .25s ease-out both}
+.cosku .bilgi{margin-top:calc(.8*var(--u));white-space:pre-line;line-height:1.3;font-size:calc(2.7*var(--u));color:var(--acik);font-variant-numeric:tabular-nums;text-shadow:0 calc(.2*var(--u)) calc(.6*var(--u)) rgba(0,0,0,.8)}
+.bildirim{position:absolute;top:calc(27.5*var(--v));right:calc(3*var(--u));width:calc(50*var(--u));display:flex;flex-direction:column;align-items:flex-end;gap:calc(1*var(--u))}
+.bildirim div{background:var(--acik);color:var(--murekkep);border-radius:calc(2*var(--u)) calc(2*var(--u)) calc(.4*var(--u)) calc(2*var(--u));padding:calc(1.1*var(--u)) calc(2.2*var(--u));
+  font-weight:500;font-size:calc(3*var(--u));max-width:100%;overflow-wrap:anywhere;animation:gir .25s ease-out both}
 .bildirim div b{color:var(--sicak)}
 .bildirim div.git{animation:cik .3s ease-in both}
-.pankart{position:absolute;left:0;right:0;top:21.5cqh;text-align:center;padding:2.4cqw 3cqw;
-  background:var(--sicak);border-block:.8cqw solid var(--vurgu);transform:rotate(-2deg) scale(1.04);animation:pankart 3.4s ease both}
-/* OYUN.sahneYazi.pankart = "alt": sıralama kutusunun (en çok ~38cqh) altından, oyuncu şeridinin başından geçer */
-.pankart.alt{top:40.5cqh;animation-name:pankart-alt}
-.pankart .b1{font-family:var(--baslik);font-size:6.6cqw;line-height:1.05;color:var(--acik)}
-.pankart .b2{font-weight:700;font-size:4cqw;color:var(--vurgu);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ses-cagri{position:absolute;left:50%;bottom:9cqh;transform:translateX(-50%);pointer-events:auto;
-  background:var(--vurgu);color:var(--murekkep);border:0;border-radius:99px;padding:2cqw 4.4cqw;font-weight:700;font-size:3.8cqw;
-  box-shadow:0 .8cqw 0 rgba(0,0,0,.35);white-space:nowrap}
-.cik-yayin{position:absolute;right:2cqw;top:2cqw;pointer-events:auto;background:rgba(8,10,28,.7);border:1px solid var(--cizgi);
-  border-radius:99px;padding:1cqw 2.4cqw;font-size:2.6cqw;opacity:0;transition:opacity .2s}
+.pankart{position:absolute;left:0;right:0;top:calc(21.5*var(--v));text-align:center;padding:calc(2.4*var(--u)) calc(3*var(--u));
+  background:var(--sicak);border-block:calc(.8*var(--u)) solid var(--vurgu);transform:rotate(-2deg) scale(1.04);animation:pankart 3.4s ease both}
+/* OYUN.sahneYazi.pankart = "alt": sıralama kutusunun (en çok ~calc(38*var(--v))) altından, oyuncu şeridinin başından geçer */
+.pankart.alt{top:calc(40.5*var(--v));animation-name:pankart-alt}
+.pankart .b1{font-family:var(--baslik);font-size:calc(6.6*var(--u));line-height:1.05;color:var(--acik)}
+.pankart .b2{font-weight:700;font-size:calc(4*var(--u));color:var(--vurgu);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ses-cagri{position:absolute;left:50%;bottom:calc(9*var(--v));transform:translateX(-50%);pointer-events:auto;
+  background:var(--vurgu);color:var(--murekkep);border:0;border-radius:99px;padding:calc(2*var(--u)) calc(4.4*var(--u));font-weight:700;font-size:calc(3.8*var(--u));
+  box-shadow:0 calc(.8*var(--u)) 0 rgba(0,0,0,.35);white-space:nowrap}
+.cik-yayin{position:absolute;right:calc(2*var(--u));top:calc(2*var(--u));pointer-events:auto;background:rgba(8,10,28,.7);border:1px solid var(--cizgi);
+  border-radius:99px;padding:calc(1*var(--u)) calc(2.4*var(--u));font-size:calc(2.6*var(--u));opacity:0;transition:opacity .2s}
 .sahne:hover .cik-yayin,.cik-yayin:focus-visible{opacity:1}
-@keyframes gir{from{opacity:0;transform:translateX(6cqw)}to{opacity:1;transform:none}}
-@keyframes cik{to{opacity:0;transform:translateY(-2cqw)}}
+@keyframes gir{from{opacity:0;transform:translateX(calc(6*var(--u)))}to{opacity:1;transform:none}}
+@keyframes cik{to{opacity:0;transform:translateY(calc(-2*var(--u)))}}
 @keyframes pankart{0%{opacity:0;transform:rotate(-2deg) scale(1.6)}8%{opacity:1;transform:rotate(-2deg) scale(1.04)}
   88%{opacity:1;transform:rotate(-2deg) scale(1.04)}100%{opacity:0;transform:rotate(-2deg) scale(.9)}}
 @keyframes pankart-alt{0%{opacity:0;transform:rotate(-2deg) scale(1.2)}8%{opacity:1;transform:rotate(-2deg) scale(1.04)}
@@ -381,6 +381,41 @@ body.yayin .duzen{padding:0;gap:0}
 body.yayin .sahne{border-radius:0;box-shadow:none}
 body:not(.yayin) .cik-yayin{display:none}
 
+/* ---- yayın görünümü: sahne ekranın TAMAMI (boşluk, kenar çubuğu, 9:16 kutu yok) ----
+   Boyutu boyutla() (60-panel.js) yazar: sahne innerWidth × innerHeight, sanal tuval ekranın oranını alır (olcuKur).
+   TikTok "Mobil oyun" ekranı olduğu gibi yayınlar: ne gösterirsek izleyici onu görür, o yüzden masa, düğme ve
+   kaydırma çubuğu yok. */
+html:has(body.yayin){height:100%;overflow:hidden;background:#000}
+body.yayin{position:fixed;inset:0;width:100%;height:100%;margin:0;overflow:hidden;background:var(--murekkep);
+  overscroll-behavior:none;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+body.yayin .duzen{display:block;position:fixed;inset:0;height:auto}
+body.yayin .sahne{position:fixed;left:0;top:0;align-self:auto}
+
+/* ---- yatay yerleşim (ekran en ≥ 1,15 × boy): sanal tuval boy 720, en 720 × oran ----
+   Sol sütun: ad, nasıl oynanır, sıra. Sağ sütun: coşku göstergesi, bildirimler. Orta: oyun (ALAN_SOL–ALAN_SAG).
+   Ölçüler sanal piksel (--p = ekran pikseli / sanal piksel). Sütun genişlikleri 30-sahne.js'te YATAY_SOL / YATAY_SAG. */
+.sahne.yatay .hud-ust{top:calc(20*var(--p));left:calc(26*var(--p));right:auto;width:calc(290*var(--p));text-align:left}
+.sahne.yatay .logo{font-size:calc(54*var(--p));line-height:1.02;text-shadow:0 calc(3*var(--p)) 0 var(--sicak),0 calc(8*var(--p)) calc(16*var(--p)) rgba(0,0,0,.55)}
+.sahne.yatay .nasil{flex-direction:column;align-items:flex-start;justify-content:flex-start;flex-wrap:nowrap;gap:calc(6*var(--p));margin-top:calc(12*var(--p));padding:0}
+.sahne.yatay .nasil span{font-size:calc(17*var(--p));gap:calc(8*var(--p));padding:calc(5*var(--p)) calc(13*var(--p))}
+.sahne.yatay .nasil svg{width:calc(19*var(--p));height:calc(19*var(--p))}
+.sahne.yatay .sira{top:calc(300*var(--p));left:calc(26*var(--p));width:calc(290*var(--p));font-size:calc(20*var(--p))}
+.sahne.yatay .sira h2,.sahne.yatay .cosku h2{font-size:calc(24*var(--p));margin:0 0 calc(6*var(--p))}
+.sahne.yatay .sira ol{gap:calc(4*var(--p))}
+.sahne.yatay .sira li{gap:calc(9*var(--p));border-radius:calc(10*var(--p));padding:calc(3*var(--p)) calc(10*var(--p))}
+.sahne.yatay .sira li .no{width:calc(25*var(--p));height:calc(25*var(--p));font-size:calc(15*var(--p))}
+.sahne.yatay .sira .bos{border-radius:calc(12*var(--p));padding:calc(8*var(--p)) calc(12*var(--p))}
+.sahne.yatay .cosku{top:calc(24*var(--p));right:calc(26*var(--p));width:calc(250*var(--p))}
+.sahne.yatay .cosku .cubuk{height:calc(22*var(--p))}
+.sahne.yatay .cosku .bilgi{margin-top:calc(6*var(--p));font-size:calc(18*var(--p))}
+.sahne.yatay .bildirim{top:calc(140*var(--p));right:calc(26*var(--p));width:calc(270*var(--p));gap:calc(7*var(--p))}
+.sahne.yatay .bildirim div{font-size:calc(21*var(--p));padding:calc(8*var(--p)) calc(16*var(--p));border-radius:calc(14*var(--p)) calc(14*var(--p)) calc(3*var(--p)) calc(14*var(--p))}
+.sahne.yatay .pankart,.sahne.yatay .pankart.alt{left:calc(330*var(--p));right:calc(290*var(--p));top:calc(70*var(--p));padding:calc(14*var(--p)) calc(22*var(--p));border-block-width:calc(6*var(--p))}
+.sahne.yatay .pankart .b1{font-size:calc(46*var(--p))}
+.sahne.yatay .pankart .b2{font-size:calc(28*var(--p))}
+.sahne.yatay .ses-cagri{left:calc(330*var(--p) + (100% - 620*var(--p)) / 2);bottom:calc(36*var(--p));padding:calc(13*var(--p)) calc(30*var(--p));font-size:calc(26*var(--p));box-shadow:0 calc(5*var(--p)) 0 rgba(0,0,0,.35)}
+.sahne.yatay .cik-yayin{right:calc(14*var(--p));top:calc(14*var(--p));font-size:calc(18*var(--p));padding:calc(7*var(--p)) calc(16*var(--p))}
+
 /* 900 px ve altı: masa sahnenin altına iner; kartlar sabit yükseklikte, sayfa kayar */
 @media (max-width:900px){
   html,body{height:auto}
@@ -421,6 +456,12 @@ body:not(.yayin) .cik-yayin{display:none}
 .yt-ileti[data-tur=calis]{color:var(--serin);font-weight:500}
 .yt-uyari{font-size:11.5px}
 /* ==== YouTube'dan şarkı — sonu ==== */
+
+/* ---- telefon: tam ekran düğmeleri (65-tamekran.js) ----
+   Yalnız yayın görünümünde, dokunmatik ekranda ve tam ekran değilken görünür (JS hidden yazar). Tam ekrana ya da ana ekran
+   uygulamasına geçince kaybolur: yayına yansımaz. Güvenli alan payı çentik ve gezinme çubuğu için. */
+.tam-cubuk{position:fixed;z-index:2000;right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));display:flex;gap:8px}
+.tam-cubuk button{padding:10px 14px;border-radius:99px;border:0;background:rgba(0,0,0,.62);color:#fff;font:600 14px system-ui,sans-serif}
 </style>
 </head>
 <body>
@@ -2605,7 +2646,12 @@ function gunlukSuzSec(ad) {
  * Eksenler: x sağ, y yukarı, z kameradan uzağa. Karakterin yerel ekseni: x = kendi solu, z = baktığı yön.
  */
 const tuval = $('tuval'), c = tuval.getContext('2d');
-const GW = 720, GH = 1280;
+// Sanal tuval ölçüsü (GW × GH) ekranın oranına göre değişir; sahne ekranı boşluksuz doldurur (olcuKur, aşağıda).
+//   dikey (ekran en ≤ boy): en 720; ekran 9:16'dan inceyse boy uzar (720 × 1558 gibi), 9:16'dan genişse boy 1280'de kalır, en uzar.
+//   yatay (en ≥ 1,15 × boy): boy 720, en 720 × oran (1920×1080'de 1280, 844×390'da 1558).
+// Oyun kodu GW ve GH'yi her karede okur; sabit 720 ya da 1280 yazmaz. YATAY: yatay yerleşim açık mı.
+let GW = 720, GH = 1280, YATAY = false;
+const OLCU_DINLE = [];
 // Tema renkleri. CSS'te aynı adlar --zemin, --zemin-2 … olarak kullanılır; panel açılışta bunları RENK'ten yazar.
 // Renkler #rrggbb biçiminde verilmeli (yarı saydam tonlar bunlardan türetilir).
 const RENK_OTO = {
@@ -2720,7 +2766,51 @@ function listeCiz() {
 
 /* ---- kamera: oyuncular yayın alanına sığsın ---- */
 // Sahnenin oyuncular için ayrılan dikey şeridi (sanal 1280 satırda): üstü HUD, altı TikTok'un yorum alanı.
-const ALAN_UST = 505, ALAN_ALT = 1006;
+// Dikeyde şerit 505–(0,786 × GH); yatayda HUD kenar sütunlarındadır (sol: ad, sıra; sağ: gösterge), oyuncular
+// ALAN_SOL–ALAN_SAG arasında ortalanır. ALAN_YARI: şeridin yarı genişliği (kamera genişliği buna göre sığdırır).
+let ALAN_UST = 505, ALAN_ALT = 1006, ALAN_SOL = 0, ALAN_SAG = 720, ALAN_YARI = 322, MERKEZ_X = 360;
+const YATAY_SOL = 330, YATAY_SAG = 290;
+// Ekranın piksel ölçüsünden sanal ölçüyü kurar. Boyutu değiştiyse true döner.
+function olcuKur(en, boy) {
+  const oran = Math.max(0.3, Math.min(4, (en || 9) / (boy || 16)));
+  let gw, gh, yatay = false;
+  if (oran >= 1.15) {
+    yatay = true;
+    gh = 720;
+    gw = Math.round(720 * oran);
+  }
+  else if (oran >= 9 / 16) {
+    gh = 1280;
+    gw = Math.round(1280 * oran);
+  }
+  else {
+    gw = 720;
+    gh = Math.round(720 / oran);
+  }
+  const degisti = gw !== GW || gh !== GH || yatay !== YATAY;
+  GW = gw;
+  GH = gh;
+  YATAY = yatay;
+  if (yatay) {
+    ALAN_UST = 56;
+    ALAN_ALT = 650;
+    ALAN_SOL = YATAY_SOL;
+    ALAN_SAG = GW - YATAY_SAG;
+  }
+  else {
+    ALAN_UST = 505;
+    ALAN_ALT = Math.round(GH * 0.786);
+    ALAN_SOL = 0;
+    ALAN_SAG = GW;
+  }
+  MERKEZ_X = (ALAN_SOL + ALAN_SAG) / 2;
+  ALAN_YARI = (ALAN_SAG - ALAN_SOL) / 2 - 38;
+  kam.cx = MERKEZ_X;
+  if (degisti)
+    for (const f of OLCU_DINLE)
+      f();
+  return degisti;
+}
 let kamCy = kam.cy;
 // Bir adın kutusunun başın tepesinden yukarı kapladığı en büyük yükseklik (lider: 22 punto + 9 + 5 boşluk).
 // OYUN.kamera.ustPx için hazır değer: ustPay başın tepesine kadar metre, ustPx adın kendisi piksel.
@@ -2743,7 +2833,7 @@ function kadrajHesap(noktalar, tx, ustPx, altPx) {
   let hD = kam.enYakin, ust = 0, alt = 0, enX = 0;
   for (const n of noktalar) {
     const x = Math.abs(n[0] - tx);
-    hD = Math.max(hD, (x + (n[2] === undefined ? 0.55 : n[2])) * kam.F / 322 - (n[1] - zOrta) * ce);
+    hD = Math.max(hD, (x + (n[2] === undefined ? 0.55 : n[2])) * kam.F / ALAN_YARI - (n[1] - zOrta) * ce);
     enX = Math.max(enX, x);
   }
   // Piksel payları (ad etiketi gibi ekranda sabit boyda kalan şeyler) şeridi baştan daraltır.
@@ -2816,7 +2906,7 @@ function kameraSigdir(girdi, dt) {
   // hafif sağa sola salınım ve hediye sarsıntısı (D.sarsinti 0–1; oyun artırır, burada söner)
   kam.yaw = azHareket ? 0 : 0.035 * Math.sin(zaman * 0.21);
   D.sarsinti *= Math.exp(-dt * 5);
-  kam.cx = 360 + (azHareket ? 0 : Math.sin(zaman * 60) * D.sarsinti * 6);
+  kam.cx = MERKEZ_X + (azHareket ? 0 : Math.sin(zaman * 60) * D.sarsinti * 6);
   kam.cy = kamCy + (azHareket ? 0 : Math.cos(zaman * 53) * D.sarsinti * 6);
   kam.son.enX = enX;
   kam.son.hd = hd;
@@ -2846,8 +2936,14 @@ function golge(x, z, rx, rz) {
 //   disari: 'gizle' → bağlantı noktası ekran dışında kalanın adı (ve balonu) çizilmez; öntanım 'kenar' (kenara itilir)
 //   balonSira: 'ekleme' (öntanım) · 'derinlik' (uzaktaki önce, öndeki üstte) · 'oncelik' (lider en üstte)
 const ETIKET = Object.assign({ ustSinir: null, altSinir: null, disari: 'kenar', balonSira: 'ekleme' }, OYUN.etiket || {});
-for (const [ad, sinir] of [['ustSinir', ALAN_UST], ['altSinir', ALAN_ALT]])
-  ETIKET[ad] = ETIKET[ad] === true ? sinir : Number.isFinite(ETIKET[ad]) ? ETIKET[ad] : null;
+// true = şerit sınırı (ALAN_UST / ALAN_ALT); ekran oranı değişince olcuKur yeniden yazar.
+const ETIKET_HAM = { ustSinir: ETIKET.ustSinir, altSinir: ETIKET.altSinir };
+function etiketSinirKur() {
+  for (const [ad, sinir] of [['ustSinir', ALAN_UST], ['altSinir', ALAN_ALT]])
+    ETIKET[ad] = ETIKET_HAM[ad] === true ? sinir : Number.isFinite(ETIKET_HAM[ad]) ? ETIKET_HAM[ad] : null;
+}
+etiketSinirKur();
+OLCU_DINLE.push(etiketSinirKur);
 function etiketCiz(ekler) {
   const adlar = ekler.filter(k => k && k.et);
   for (const k of D.oy.values())
@@ -2986,9 +3082,11 @@ function etiketCiz(ekler) {
   c.textBaseline = 'alphabetic';
 }
 let kenarBoya = null;
+OLCU_DINLE.push(() => { kenarBoya = null; });
 function kenarKarart() {
   if (!kenarBoya) {
-    kenarBoya = c.createRadialGradient(GW / 2, GH * 0.58, GH * 0.32, GW / 2, GH * 0.58, GH * 0.74);
+    // yatayda ellips: yan kenarlar da karasın, ortası açık kalsın
+    kenarBoya = c.createRadialGradient(GW / 2, GH * 0.58, GH * 0.32, GW / 2, GH * 0.58, YATAY ? GW * 0.62 : GH * 0.74);
     kenarBoya.addColorStop(0, renkSaydam(MUREKKEP, 0));
     kenarBoya.addColorStop(1, renkSaydam(MUREKKEP, 0.5));
   }
@@ -4006,21 +4104,40 @@ muzik.dinle(sesYaz);
 const MASA_EN_AZ = 560;
 function boyutla() {
   const yayin = document.body.classList.contains('yayin'), dar = innerWidth <= 900, kok = document.documentElement, s = $('sahne');
-  const cs = getComputedStyle(kok), yukH = kok.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
-  let w;
-  if (yayin)
-    w = Math.min(innerWidth, yukH * 9 / 16);
-  else if (dar)
-    w = Math.min(innerWidth - 32, yukH * 0.58 * 9 / 16);
-  else
-    w = Math.min((yukH - 32) * 9 / 16, innerWidth - 32 - 20 - MASA_EN_AZ);
-  w = Math.max(200, Math.floor(w));
+  let w, h;
+  if (yayin) {
+    // Yayın görünümü: sahne ekranın tamamı, boşluksuz. Sanal ölçü (GW × GH) ekranın oranından gelir (olcuKur).
+    w = Math.max(200, innerWidth);
+    h = Math.max(200, innerHeight);
+    olcuKur(w, h);
+  }
+  else {
+    // Masa görünümü: sahne 9:16 kalır, yanında panel durur.
+    const cs = getComputedStyle(kok), yukH = kok.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    if (dar)
+      w = Math.min(innerWidth - 32, yukH * 0.58 * 9 / 16);
+    else
+      w = Math.min((yukH - 32) * 9 / 16, innerWidth - 32 - 20 - MASA_EN_AZ);
+    w = Math.max(200, Math.floor(w));
+    h = Math.round(w * 16 / 9);
+    olcuKur(9, 16);
+  }
   s.style.width = w + 'px';
-  s.style.height = Math.round(w * 16 / 9) + 'px';
-  const pw = Math.min(yayin ? 1080 : 900, Math.round(w * Math.min(2, devicePixelRatio || 1)));
-  if (tuval.width !== pw) {
+  s.style.height = h + 'px';
+  // HUD yazıları sanal piksel (--p) üzerinden ölçeklenir; --u eski cqw (sanal 720'in %1'i), --v eski cqh (sanal 1280'in %1'i)
+  const k = w / GW;
+  s.style.setProperty('--p', k + 'px');
+  s.style.setProperty('--u', k * 7.2 + 'px');
+  s.style.setProperty('--v', k * 12.8 + 'px');
+  s.classList.toggle('yatay', YATAY);
+  document.body.classList.toggle('yatay', YATAY);
+  // Tuval: kısa kenar en çok 1080 (masada 900), uzun kenar en çok 1920 (masada 1600) piksel; ekranın gerçek pikseli aşılmaz.
+  const dpr = Math.min(2, devicePixelRatio || 1), kisa = yayin ? 1080 : 900, uzun = yayin ? 1920 : 1600;
+  const oran = Math.min(1, kisa / Math.min(w * dpr, h * dpr), uzun / Math.max(w * dpr, h * dpr));
+  const pw = Math.max(2, Math.round(w * dpr * oran)), ph = Math.max(2, Math.round(h * dpr * oran));
+  if (tuval.width !== pw || tuval.height !== ph) {
     tuval.width = pw;
-    tuval.height = Math.round(pw * 16 / 9);
+    tuval.height = ph;
   }
 }
 function yayinModu(v) {
@@ -4682,7 +4799,8 @@ function baslat(kayit) {
         x.classList.toggle('secili', x.id === 'hava-' + h.id);
     }
   }
-  document.body.classList.toggle('yayin', location.hash === '#yayin');
+  // Ana ekrandan uygulama olarak (fullscreen / standalone) açıldıysa doğrudan yayın görünümü: masa telefonda işe yaramaz.
+  document.body.classList.toggle('yayin', location.hash === '#yayin' || tamEkranUygulamasi());
   boyutla();
   kamKur();
   if (KOPRU) {
@@ -4784,6 +4902,82 @@ queueMicrotask(() => {
   else
     baslat(window.claude?.hot?.data ?? {});
 });
+
+/* ── cekirdek/js/65-tamekran.js ── */
+/* TAM EKRAN — telefonda yayın görünümünün ekranı boşluksuz doldurması.
+ * tamEkranAc(yon): requestFullscreen (adres çubuğu ve gezinme çubuğu gider) ve izin verilen yerde screen.orientation.lock
+ *   (Android Chrome: yalnız tam ekranda). yon: 'yatay' | 'dikey' | boş (şimdiki yön kilitlenir).
+ * Düğmeler (yalnız yayın görünümünde, dokunmatik ekranda ve tam ekran DEĞİLKEN): "Tam ekran" ve "Yatay / Dikey".
+ *   Tam ekrana ya da ana ekran uygulamasına (manifest: display fullscreen) geçince gizlenir: izleyiciye hiçbir düğme yansımaz.
+ *   Masaüstünde (fare) hiç çıkmaz: OBS pencere yakalamasında düğme görünmesin.
+ * Yayın görünümünde ilk dokunuş da tam ekrana geçirir (tarayıcılar tam ekranı yalnız kullanıcı dokunuşuyla açar).
+ * Ekran kararmasın diye Wake Lock. Telefonda sunucu (sunucu.js) ayrıca manifest ve service worker ekler.
+ */
+const tamEkranVar = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+// Ana ekrandan açılan uygulama (manifest display fullscreen / standalone): tarayıcı çubuğu zaten yok.
+function tamEkranUygulamasi() {
+  try {
+    return !!(window.matchMedia && (matchMedia('(display-mode: fullscreen)').matches || matchMedia('(display-mode: standalone)').matches || navigator.standalone));
+  }
+  catch (e) { return false; }
+}
+const dokunmatikEkran = () => !!(window.matchMedia && matchMedia('(pointer: coarse)').matches);
+const yonYazi = () => (screen.orientation && screen.orientation.type ? screen.orientation.type.indexOf('landscape') === 0 : innerWidth > innerHeight) ? 'yatay' : 'dikey';
+async function tamEkranAc(yon) {
+  const kok = document.documentElement;
+  if (!tamEkranVar()) {
+    try {
+      const f = kok.requestFullscreen || kok.webkitRequestFullscreen;
+      if (f)
+        await f.call(kok, { navigationUI: 'hide' });
+    }
+    catch (e) { /* izin yok ya da tarayıcı desteklemiyor: ekran yine de çalışır */ }
+  }
+  try {
+    const o = screen.orientation;
+    if (o && o.lock)
+      await o.lock((yon || yonYazi()) === 'yatay' ? 'landscape' : 'portrait');
+  }
+  catch (e) { /* kilit yalnız tam ekranda ve Android'de verilir */ }
+}
+{
+  const cubuk = document.createElement('div'), tam = document.createElement('button'), don = document.createElement('button');
+  cubuk.className = 'tam-cubuk';
+  cubuk.hidden = true;
+  tam.type = don.type = 'button';
+  tam.id = 'tam-ekran';
+  don.id = 'tam-don';
+  tam.textContent = '\u26F6 Tam ekran';
+  tam.onclick = () => tamEkranAc();
+  don.onclick = () => tamEkranAc(yonYazi() === 'yatay' ? 'dikey' : 'yatay');
+  cubuk.append(tam, don);
+  document.body.append(cubuk);
+  const durum = () => {
+    const yayin = document.body.classList.contains('yayin'), gizle = !yayin || !dokunmatikEkran() || tamEkranVar() || tamEkranUygulamasi();
+    cubuk.hidden = gizle;
+    document.body.classList.toggle('tam', tamEkranVar() || tamEkranUygulamasi());
+    don.textContent = yonYazi() === 'yatay' ? '\u21BB Dikey' : '\u21BB Yatay';
+  };
+  for (const olay of ['fullscreenchange', 'webkitfullscreenchange', 'resize', 'orientationchange', 'hashchange'])
+    addEventListener(olay, durum);
+  document.addEventListener('fullscreenchange', () => {
+    // tam ekrandan çıkınca yön kilidi de kalkar (yoksa telefon dönmez)
+    if (!tamEkranVar())
+      try { screen.orientation.unlock(); } catch (e) { }
+    durum();
+  });
+  new MutationObserver(durum).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  // İlk dokunuş: tam ekran (düğmeye basılıyorsa düğme kendi işini yapar).
+  addEventListener('pointerup', e => {
+    if (document.body.classList.contains('yayin') && dokunmatikEkran() && e.pointerType !== 'mouse' && !tamEkranVar() && !tamEkranUygulamasi() && !(e.target.closest && e.target.closest('.tam-cubuk')))
+      tamEkranAc();
+  }, { passive: true });
+  let kilit = null;
+  const uyanik = () => { try { if (navigator.wakeLock) navigator.wakeLock.request('screen').then(l => { kilit = l; }).catch(() => { }); } catch (e) { } };
+  uyanik();
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') uyanik(); });
+  durum();
+}
 
 /* ── oyunlar/konvoy/js/10-oyun.js ── */
 /* KONVOY DURUMU — diziliş, hediye etkileri, gelin kurdelesinin el değiştirmesi, drift kuyruğu.
@@ -5076,11 +5270,14 @@ let UFUK = 440;
 const UFUK_ARKA = 560;
 function ufukDuzelt() { UFUK = clamp(kam.cy - kam.F * Math.tan(kam.egim), 220, 640); }
 // Yol kenarındaki şeyler bu satırın altında kalır: üstü sıralama kutusu ve gösterge (stil.css .sira, .cosku).
-const KENAR_UST = 492;
+let KENAR_UST = 492;
 let arkaKatman = null;
+OLCU_DINLE.push(() => { KENAR_UST = YATAY ? 40 : 492; if (arkaKatman) arkaHazirla(); });
+KENAR_UST = YATAY ? 40 : 492;
 function arkaHazirla() {
-  const t = document.createElement('canvas');
-  t.width = 1100;
+  // Fon ekrandan 400 piksel geniş (çizimde -190'dan başlar); güneş yolun ortasının arkasında, su kulesi sağda.
+  const t = document.createElement('canvas'), AW = GW + 400, gx = Math.round(MERKEZ_X) + 190, kx = Math.round(AW * 0.765);
+  t.width = AW;
   t.height = UFUK_ARKA + 160;
   const a = t.getContext('2d'), r = rastgeleUret(77), H = UFUK_ARKA + 2;
   const gr = a.createLinearGradient(0, 0, 0, H);
@@ -5090,25 +5287,25 @@ function arkaHazirla() {
   gr.addColorStop(0.9, '#f08a4b');
   gr.addColorStop(1, '#ffc46b');
   a.fillStyle = gr;
-  a.fillRect(0, 0, 1100, H + 160);
+  a.fillRect(0, 0, AW, H + 160);
   // ilk yıldızlar yalnız göğün üst yarısında
   for (let i = 0; i < 60; i++) {
     a.globalAlpha = 0.2 + r() * 0.6;
     a.fillStyle = '#fbefdc';
     a.beginPath();
-    a.arc(r() * 1100, r() * H * 0.4, 0.5 + r() * 1.2, 0, TAU);
+    a.arc(r() * AW, r() * H * 0.4, 0.5 + r() * 1.2, 0, TAU);
     a.fill();
   }
   // batan güneş
   a.globalAlpha = 0.22;
   a.fillStyle = '#ffd166';
   a.beginPath();
-  a.arc(560, H - 40, 130, 0, TAU);
+  a.arc(gx, H - 40, 130, 0, TAU);
   a.fill();
   a.globalAlpha = 1;
   a.fillStyle = '#ffe2a0';
   a.beginPath();
-  a.arc(560, H - 40, 62, 0, TAU);
+  a.arc(gx, H - 40, 62, 0, TAU);
   a.fill();
   // ince bulut şeritleri
   a.fillStyle = 'rgba(255,196,140,.35)';
@@ -5121,16 +5318,16 @@ function arkaHazirla() {
     a.fillStyle = renk;
     a.beginPath();
     a.moveTo(0, H + 160);
-    for (let x = 0; x <= 1100; x += 10)
+    for (let x = 0; x <= AW; x += 10)
       a.lineTo(x, H - yuk * (0.55 + 0.3 * Math.sin(x * f1 + kay) + 0.15 * Math.sin(x * f2 + kay * 2)));
-    a.lineTo(1100, H + 160);
+    a.lineTo(AW, H + 160);
     a.closePath();
     a.fill();
   };
   tepe('#8a4a7a', 70, 0.0061, 0.017, 0.4);
   tepe('#5e3468', 44, 0.0102, 0.023, 3.3);
   // kasaba: evler, kavaklar, ışığı yanmış pencereler, bir su kulesi
-  for (let x = 10; x < 1090;) {
+  for (let x = 10; x < AW - 10;) {
     if (r() < 0.28) {
       const h = 40 + r() * 30;
       a.fillStyle = '#3a2350';
@@ -5156,10 +5353,10 @@ function arkaHazirla() {
     x += w + 6 + r() * 24;
   }
   a.fillStyle = '#3a2350';
-  a.fillRect(842, H - 78, 6, 70);
-  a.fillRect(866, H - 78, 6, 70);
+  a.fillRect(kx, H - 78, 6, 70);
+  a.fillRect(kx + 24, H - 78, 6, 70);
   a.beginPath();
-  a.ellipse(857, H - 84, 26, 16, 0, 0, TAU);
+  a.ellipse(kx + 15, H - 84, 26, 16, 0, 0, TAU);
   a.fill();
   arkaKatman = t;
 }
@@ -5196,7 +5393,7 @@ function yolCiz() {
     c.fillStyle = tarlaBoya;
   }
   c.fillRect(0, UFUK, GW, GH - UFUK);
-  const W = D.yolW, z0 = kam.C[2] + 1.5, z1 = kam.tz + 60;
+  const W = D.yolW, z0 = kam.C[2] - 1.2, z1 = kam.tz + 60; // yakın kenar ekranın altından taşar (uzun ekranda yol alta kadar iner)
   // tarla sürülmüş gibi: yola paralel koyu çizgiler, yol akarken onlar da akar
   c.globalAlpha = 0.18;
   for (const s of [-1, 1])
@@ -5210,7 +5407,7 @@ function yolCiz() {
   yerDortgen([[-W, z0], [W, z0], [W, z1], [-W, z1]], YOL.asfalt);
   // akan çizgiler: kesik şerit çizgileri ve kırmızı-beyaz bordür. Konvoy kameraya doğru gittiği için yol
   // ekranda yukarı akar.
-  const kay = D.kayma, zBas = kam.C[2] + 1, zSon = kam.tz + 50;
+  const kay = D.kayma, zBas = kam.C[2] - 1.2, zSon = kam.tz + 50;
   const kol = D.kolon, ayrac = [];
   if (kol === 1)
     ayrac.push(-0.5 * ARA_X, 0.5 * ARA_X);
@@ -5709,7 +5906,8 @@ function oyunCiz() {
     }
   }
 }
-const ETIKET_UST = 560;
+let ETIKET_UST = YATAY ? 180 : 560;
+OLCU_DINLE.push(() => { ETIKET_UST = YATAY ? 180 : 560; });
 // Listenin üstüne: korna yazıları, el değiştiren gelin süsünün ışık izi, drift atanın büyük adı.
 function oyunUst() {
   c.textAlign = 'center';

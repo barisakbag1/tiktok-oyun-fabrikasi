@@ -6,7 +6,12 @@
  * Eksenler: x sağ, y yukarı, z kameradan uzağa. Karakterin yerel ekseni: x = kendi solu, z = baktığı yön.
  */
 const tuval = $('tuval'), c = tuval.getContext('2d');
-const GW = 720, GH = 1280;
+// Sanal tuval ölçüsü (GW × GH) ekranın oranına göre değişir; sahne ekranı boşluksuz doldurur (olcuKur, aşağıda).
+//   dikey (ekran en ≤ boy): en 720; ekran 9:16'dan inceyse boy uzar (720 × 1558 gibi), 9:16'dan genişse boy 1280'de kalır, en uzar.
+//   yatay (en ≥ 1,15 × boy): boy 720, en 720 × oran (1920×1080'de 1280, 844×390'da 1558).
+// Oyun kodu GW ve GH'yi her karede okur; sabit 720 ya da 1280 yazmaz. YATAY: yatay yerleşim açık mı.
+let GW = 720, GH = 1280, YATAY = false;
+const OLCU_DINLE = [];
 // Tema renkleri. CSS'te aynı adlar --zemin, --zemin-2 … olarak kullanılır; panel açılışta bunları RENK'ten yazar.
 // Renkler #rrggbb biçiminde verilmeli (yarı saydam tonlar bunlardan türetilir).
 const RENK_OTO = {
@@ -121,7 +126,51 @@ function listeCiz() {
 
 /* ---- kamera: oyuncular yayın alanına sığsın ---- */
 // Sahnenin oyuncular için ayrılan dikey şeridi (sanal 1280 satırda): üstü HUD, altı TikTok'un yorum alanı.
-const ALAN_UST = 505, ALAN_ALT = 1006;
+// Dikeyde şerit 505–(0,786 × GH); yatayda HUD kenar sütunlarındadır (sol: ad, sıra; sağ: gösterge), oyuncular
+// ALAN_SOL–ALAN_SAG arasında ortalanır. ALAN_YARI: şeridin yarı genişliği (kamera genişliği buna göre sığdırır).
+let ALAN_UST = 505, ALAN_ALT = 1006, ALAN_SOL = 0, ALAN_SAG = 720, ALAN_YARI = 322, MERKEZ_X = 360;
+const YATAY_SOL = 330, YATAY_SAG = 290;
+// Ekranın piksel ölçüsünden sanal ölçüyü kurar. Boyutu değiştiyse true döner.
+function olcuKur(en, boy) {
+  const oran = Math.max(0.3, Math.min(4, (en || 9) / (boy || 16)));
+  let gw, gh, yatay = false;
+  if (oran >= 1.15) {
+    yatay = true;
+    gh = 720;
+    gw = Math.round(720 * oran);
+  }
+  else if (oran >= 9 / 16) {
+    gh = 1280;
+    gw = Math.round(1280 * oran);
+  }
+  else {
+    gw = 720;
+    gh = Math.round(720 / oran);
+  }
+  const degisti = gw !== GW || gh !== GH || yatay !== YATAY;
+  GW = gw;
+  GH = gh;
+  YATAY = yatay;
+  if (yatay) {
+    ALAN_UST = 56;
+    ALAN_ALT = 650;
+    ALAN_SOL = YATAY_SOL;
+    ALAN_SAG = GW - YATAY_SAG;
+  }
+  else {
+    ALAN_UST = 505;
+    ALAN_ALT = Math.round(GH * 0.786);
+    ALAN_SOL = 0;
+    ALAN_SAG = GW;
+  }
+  MERKEZ_X = (ALAN_SOL + ALAN_SAG) / 2;
+  ALAN_YARI = (ALAN_SAG - ALAN_SOL) / 2 - 38;
+  kam.cx = MERKEZ_X;
+  if (degisti)
+    for (const f of OLCU_DINLE)
+      f();
+  return degisti;
+}
 let kamCy = kam.cy;
 // Bir adın kutusunun başın tepesinden yukarı kapladığı en büyük yükseklik (lider: 22 punto + 9 + 5 boşluk).
 // OYUN.kamera.ustPx için hazır değer: ustPay başın tepesine kadar metre, ustPx adın kendisi piksel.
@@ -144,7 +193,7 @@ function kadrajHesap(noktalar, tx, ustPx, altPx) {
   let hD = kam.enYakin, ust = 0, alt = 0, enX = 0;
   for (const n of noktalar) {
     const x = Math.abs(n[0] - tx);
-    hD = Math.max(hD, (x + (n[2] === undefined ? 0.55 : n[2])) * kam.F / 322 - (n[1] - zOrta) * ce);
+    hD = Math.max(hD, (x + (n[2] === undefined ? 0.55 : n[2])) * kam.F / ALAN_YARI - (n[1] - zOrta) * ce);
     enX = Math.max(enX, x);
   }
   // Piksel payları (ad etiketi gibi ekranda sabit boyda kalan şeyler) şeridi baştan daraltır.
@@ -217,7 +266,7 @@ function kameraSigdir(girdi, dt) {
   // hafif sağa sola salınım ve hediye sarsıntısı (D.sarsinti 0–1; oyun artırır, burada söner)
   kam.yaw = azHareket ? 0 : 0.035 * Math.sin(zaman * 0.21);
   D.sarsinti *= Math.exp(-dt * 5);
-  kam.cx = 360 + (azHareket ? 0 : Math.sin(zaman * 60) * D.sarsinti * 6);
+  kam.cx = MERKEZ_X + (azHareket ? 0 : Math.sin(zaman * 60) * D.sarsinti * 6);
   kam.cy = kamCy + (azHareket ? 0 : Math.cos(zaman * 53) * D.sarsinti * 6);
   kam.son.enX = enX;
   kam.son.hd = hd;
@@ -247,8 +296,14 @@ function golge(x, z, rx, rz) {
 //   disari: 'gizle' → bağlantı noktası ekran dışında kalanın adı (ve balonu) çizilmez; öntanım 'kenar' (kenara itilir)
 //   balonSira: 'ekleme' (öntanım) · 'derinlik' (uzaktaki önce, öndeki üstte) · 'oncelik' (lider en üstte)
 const ETIKET = Object.assign({ ustSinir: null, altSinir: null, disari: 'kenar', balonSira: 'ekleme' }, OYUN.etiket || {});
-for (const [ad, sinir] of [['ustSinir', ALAN_UST], ['altSinir', ALAN_ALT]])
-  ETIKET[ad] = ETIKET[ad] === true ? sinir : Number.isFinite(ETIKET[ad]) ? ETIKET[ad] : null;
+// true = şerit sınırı (ALAN_UST / ALAN_ALT); ekran oranı değişince olcuKur yeniden yazar.
+const ETIKET_HAM = { ustSinir: ETIKET.ustSinir, altSinir: ETIKET.altSinir };
+function etiketSinirKur() {
+  for (const [ad, sinir] of [['ustSinir', ALAN_UST], ['altSinir', ALAN_ALT]])
+    ETIKET[ad] = ETIKET_HAM[ad] === true ? sinir : Number.isFinite(ETIKET_HAM[ad]) ? ETIKET_HAM[ad] : null;
+}
+etiketSinirKur();
+OLCU_DINLE.push(etiketSinirKur);
 function etiketCiz(ekler) {
   const adlar = ekler.filter(k => k && k.et);
   for (const k of D.oy.values())
@@ -387,9 +442,11 @@ function etiketCiz(ekler) {
   c.textBaseline = 'alphabetic';
 }
 let kenarBoya = null;
+OLCU_DINLE.push(() => { kenarBoya = null; });
 function kenarKarart() {
   if (!kenarBoya) {
-    kenarBoya = c.createRadialGradient(GW / 2, GH * 0.58, GH * 0.32, GW / 2, GH * 0.58, GH * 0.74);
+    // yatayda ellips: yan kenarlar da karasın, ortası açık kalsın
+    kenarBoya = c.createRadialGradient(GW / 2, GH * 0.58, GH * 0.32, GW / 2, GH * 0.58, YATAY ? GW * 0.62 : GH * 0.74);
     kenarBoya.addColorStop(0, renkSaydam(MUREKKEP, 0));
     kenarBoya.addColorStop(1, renkSaydam(MUREKKEP, 0.5));
   }
