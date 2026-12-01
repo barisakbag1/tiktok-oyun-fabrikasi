@@ -5,7 +5,7 @@
   "description": "TikTok canlı yayın oyunları fabrikası: ortak çekirdek + oyun başına kancalar. İlk oyun: Mendil Kimde? (halay).",
   "license": "SEE LICENSE IN LICENSE",
   "engines": {
-    "node": ">=18"
+    "node": ">=20"
   },
   "scripts": {
     "derle": "node araclar/derle.js",
@@ -14,10 +14,12 @@
     "basla": "node kopru.js",
     "ekran": "node araclar/kare-cek.js",
     "yeni": "node araclar/yeni-oyun.js",
-    "paket": "node araclar/paket.js"
+    "paket": "node araclar/paket.js",
+    "start": "node sunucu.js"
   },
   "dependencies": {
-    "tiktok-live-connector": "^2.5.0"
+    "tiktok-live-connector": "^2.5.0",
+    "ws": "^8.18.3"
   },
   "devDependencies": {
     "playwright": "^1.49.0"

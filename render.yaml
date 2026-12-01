@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: tiktok-oyun-fabrikasi
+    runtime: node
+    plan: free
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: TIKTOK_USERNAME
+        value: user2942837705293
+      - key: SIGN_API_KEY
+        sync: false
+      - key: MAX_STREAMS
+        value: "3"
